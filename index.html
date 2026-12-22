@@ -17,14 +17,6 @@
                 extend: {
                     fontFamily: {
                         cairo: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        scout: {
-                            navy: '#0f172a',
-                            blue: '#1e293b',
-                            gold: '#d97706',
-                            amber: '#f59e0b',
-                        }
                     }
                 }
             }
@@ -74,9 +66,7 @@
         <div class="max-w-5xl mx-auto px-4 py-7 sm:py-9 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="text-center sm:text-right">
                 <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-amber-400/40 text-amber-300 px-3.5 py-1 rounded-full text-xs font-bold mb-2.5">
-                    <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2L14.8 8.6L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.6L12 2Z"/>
-                    </svg>
+                    <span>⭐</span>
                     <span>مجموعة ام النور الكشفية — البوابة الرسمية للخدمات</span>
                 </div>
                 <h1 id="header-app-name" class="text-2xl sm:text-4xl font-black tracking-tight text-white">
@@ -94,10 +84,7 @@
                     type="button"
                     class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-slate-950 border border-white/20 hover:border-amber-400 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2"
                 >
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                    </svg>
+                    <span>🔐</span>
                     <span id="header-admin-label">دخول الأدمن</span>
                 </button>
             </div>
@@ -168,14 +155,46 @@
                     type="button"
                     class="px-5 py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 shrink-0"
                 >
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="12" y1="5" x2="12" y2="19"></line>
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
+                    <span>+</span>
                     <span>إضافة خدمة جديدة</span>
                 </button>
             </div>
 
+            <!-- Backup & Excel Export Card -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+                        <span>💾</span> النسخ الاحتياطي (Backup) وتصدير Excel
+                    </h3>
+                    <p class="text-xs text-slate-500">احفظ نسخة كاملة من كل البيانات على جهازك، أو صدّر ملف Excel منظم لكل الخدمات أو خدمة واحدة.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <h4 class="text-sm font-black text-slate-900">📦 Backup كامل (JSON)</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">يحفظ الخدمات، المسجلين، الأدمن، والإعدادات في ملف واحد.</p>
+                        </div>
+                        <button id="download-backup-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+                            تحميل ملف Backup
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <h4 class="text-sm font-black text-slate-900">📊 تصدير Excel (الأسماء والموبايلات)</h4>
+                            <select id="export-service-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold outline-none focus:border-emerald-500">
+                                <option value="ALL">كل الخدمات (ملف منظم شامل)</option>
+                            </select>
+                        </div>
+                        <button id="export-excel-btn" type="button" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">
+                            تصدير ملف Excel
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings & Admins Card -->
             <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-6">
                 <div class="space-y-2.5 pb-5 border-b border-slate-100">
                     <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
@@ -201,7 +220,7 @@
                         <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
                             <span>👥</span> إدارة الأدمن والباسوردات
                         </h3>
-                        <p class="text-xs text-slate-500">أضف أدمن جدد لكل واحد باسورد مختلف، أو عدّل الباسوردات الحالية.</p>
+                        <p class="text-xs text-slate-500">أضف أدمن جدد لكل واحد باسورد مختلف، أو احذف حسابات غير مطلوبة.</p>
                     </div>
 
                     <form id="add-admin-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -241,17 +260,14 @@
                     <h3 id="modal-service-title" class="text-lg sm:text-xl font-black"></h3>
                     <p id="modal-service-notes" class="text-xs text-slate-300 mt-0.5"></p>
                 </div>
-                <button id="close-service-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition" aria-label="إغلاق">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
+                <button id="close-service-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition font-bold text-xl" aria-label="إغلاق">
+                    &times;
                 </button>
             </div>
 
             <div class="p-4 sm:p-6 space-y-5">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div id="modal-boys-box" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="font-bold text-slate-800 text-sm">👦 الولاد</span>
                             <span id="modal-boys-status" class="text-xs font-bold"></span>
@@ -260,7 +276,7 @@
                             <div id="modal-boys-progress" class="bg-gradient-to-l from-sky-600 to-sky-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
                         </div>
                     </div>
-                    <div id="modal-girls-box" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
                         <div class="flex items-center justify-between mb-1.5">
                             <span class="font-bold text-slate-800 text-sm">👧 البنات</span>
                             <span id="modal-girls-status" class="text-xs font-bold"></span>
@@ -276,52 +292,62 @@
                 <div id="modal-success-card" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 text-center">
                     <div class="text-3xl mb-1.5">✅</div>
                     <h4 id="modal-success-title" class="text-base font-black text-emerald-900 mb-1"></h4>
-                    <p class="text-xs text-emerald-800 mb-3">مكانك اتحجز واسمك نزل في القايمة تحت.</p>
-                    <button id="modal-register-another-btn" type="button" class="text-xs font-bold text-emerald-900 underline">
-                        تسجيل شخص آخر في نفس الخدمة
-                    </button>
+                    <p class="text-xs text-emerald-800">مكانك اتحجز واسمك نزل في القايمة تحت (مسموح بتسجيل واحد فقط من هذا الجهاز في هذه الخدمة).</p>
+                </div>
+
+                <div id="modal-device-locked-banner" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 text-center space-y-1.5">
+                    <div class="text-3xl">🔒</div>
+                    <h4 class="text-base font-black text-amber-950">تم استخدام محاولة التسجيل في هذه الخدمة</h4>
+                    <p id="modal-device-locked-details" class="text-xs text-amber-900 font-semibold"></p>
+                    <p class="text-[11px] text-amber-800">مسموح بتسجيل واحد فقط من هذا الجهاز في الخدمة الواحدة.</p>
                 </div>
 
                 <form id="registration-form" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4" novalidate>
-                    <h4 class="font-black text-slate-900 text-base border-b border-slate-100 pb-2.5">سجّل بياناتك الآن</h4>
-
-                    <div>
-                        <label for="reg-name" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">الاسم ثلاثي <span class="text-rose-500">*</span></label>
-                        <input id="reg-name" type="text" required placeholder="مثال: مارك جرجس نبيل" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none text-sm font-semibold" />
+                    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                        <h4 class="font-black text-slate-900 text-base">سجّل بياناتك الآن</h4>
+                        <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">
+                            مرة واحدة فقط لكل خدمة
+                        </span>
                     </div>
 
                     <div>
-                        <label for="reg-phone" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الموبايل / واتساب <span class="text-rose-500">*</span></label>
-                        <input id="reg-phone" type="tel" dir="ltr" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none text-sm font-semibold text-right" />
-                        <p class="text-[11px] text-slate-400 mt-1">الرقم يظهر للأدمن فقط لحماية الخصوصية.</p>
+                        <label for="reg-name" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">الاسم بالكامل <span class="text-rose-500">*</span></label>
+                        <input id="reg-name" type="text" required placeholder="مثال: بيشوى طلعت" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold" />
                     </div>
 
                     <div>
-                        <span class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">النوع <span class="text-rose-500">*</span></span>
-                        <div class="grid grid-cols-2 gap-3">
-                            <label id="reg-boy-label" class="relative flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 cursor-pointer transition hover:border-sky-400 has-[:checked]:border-sky-600 has-[:checked]:bg-sky-50">
-                                <input type="radio" name="regGender" value="boy" class="sr-only" />
-                                <span class="text-2xl mb-0.5">👦</span>
-                                <span class="font-bold text-slate-800 text-sm">ولد</span>
-                                <span id="reg-boy-badge" class="hidden mt-1 text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">اكتمل</span>
+                        <label for="reg-phone" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الموبايل <span class="text-rose-500">*</span></label>
+                        <input id="reg-phone" type="tel" inputmode="numeric" required placeholder="01xxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold" />
+                    </div>
+
+                    <div>
+                        <span class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">النوع <span class="text-rose-500">*</span></span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50 transition">
+                                <span class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                    <input type="radio" name="regGender" value="boy" class="accent-sky-600" />
+                                    <span>👦 ولد</span>
+                                </span>
+                                <span id="reg-boy-badge" class="hidden text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">مكتمل</span>
                             </label>
-                            <label id="reg-girl-label" class="relative flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 cursor-pointer transition hover:border-amber-400 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50">
-                                <input type="radio" name="regGender" value="girl" class="sr-only" />
-                                <span class="text-2xl mb-0.5">👧</span>
-                                <span class="font-bold text-slate-800 text-sm">بنت</span>
-                                <span id="reg-girl-badge" class="hidden mt-1 text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">اكتمل</span>
+                            <label class="flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition">
+                                <span class="flex items-center gap-2 text-sm font-bold text-slate-800">
+                                    <input type="radio" name="regGender" value="girl" class="accent-amber-600" />
+                                    <span>👧 بنت</span>
+                                </span>
+                                <span id="reg-girl-badge" class="hidden text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">مكتمل</span>
                             </label>
                         </div>
                     </div>
 
-                    <div id="reg-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl"></div>
+                    <p id="reg-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5"></p>
 
-                    <button id="reg-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white font-black text-sm sm:text-base shadow-lg shadow-amber-500/20 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                    <button id="reg-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm transition shadow-md">
                         تأكيد الحجز في الخدمة
                     </button>
                 </form>
 
-                <div class="space-y-3 pt-1">
+                <div class="space-y-2.5">
                     <h4 class="font-black text-slate-900 text-sm">قائمة المسجلين في الخدمة (الأسماء فقط)</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
@@ -409,7 +435,7 @@
                     <button id="copy-whatsapp-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5">
                         <span>📋</span> نسخ القايمة للواتساب
                     </button>
-                    <button id="close-registrants-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold">
+                    <button id="close-registrants-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold text-xl">
                         &times;
                     </button>
                 </div>
@@ -528,9 +554,7 @@
         };
 
         const appId = typeof __app_id !== "undefined" ? __app_id : "scout-services-prod";
-        const firebaseConfig = MANUAL_FIREBASE_CONFIG;
-
-        const app = initializeApp(firebaseConfig);
+        const app = initializeApp(MANUAL_FIREBASE_CONFIG);
         const auth = getAuth(app);
         const db = getFirestore(app);
 
@@ -572,6 +596,16 @@
 
         function normalizePhone(phone) {
             return String(phone || "").replace(/\D/g, "");
+        }
+
+        function normalizeName(name) {
+            return String(name || "")
+                .trim()
+                .replace(/\s+/g, " ")
+                .replace(/[أإآ]/g, "ا")
+                .replace(/ى/g, "ي")
+                .replace(/ة/g, "ه")
+                .toLowerCase();
         }
 
         function showToast(message, type = "success") {
@@ -641,6 +675,23 @@
             const allFull = boysFull && girlsFull;
             const isClosed = Boolean(service.isClosed) || allFull;
             return { counts, maxBoys, maxGirls, boysFull, girlsFull, allFull, isClosed };
+        }
+
+        function getDeviceServiceLock(serviceId) {
+            try {
+                const raw = localStorage.getItem(`scout_svc_lock_${appId}_${serviceId}`);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setDeviceServiceLock(serviceId, payload) {
+            try {
+                localStorage.setItem(`scout_svc_lock_${appId}_${serviceId}`, JSON.stringify(payload));
+            } catch (e) {
+                console.warn("Storage lock failed:", e);
+            }
         }
 
         function renderAll() {
@@ -744,6 +795,15 @@
 
         function renderAdminServices() {
             const container = document.getElementById("admin-services-list");
+            const exportSelect = document.getElementById("export-service-select");
+            if (exportSelect) {
+                const prevVal = exportSelect.value || "ALL";
+                exportSelect.innerHTML =
+                    `<option value="ALL">كل الخدمات (ملف منظم شامل)</option>` +
+                    services.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.title)}</option>`).join("");
+                exportSelect.value = Array.from(exportSelect.options).some((o) => o.value === prevVal) ? prevVal : "ALL";
+            }
+
             if (!services.length) {
                 container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-slate-500 border border-slate-200">لا توجد خدمات بعد.</div>`;
                 return;
@@ -866,7 +926,7 @@
             list.querySelectorAll("[data-del-admin]").forEach((btn) => {
                 btn.addEventListener("click", () => {
                     const id = btn.getAttribute("data-del-admin");
-                    openConfirm("حذف حساب أدمن", "هل تريد حذف هذا الحساب؟", async () => {
+                    openConfirm("حذف حساب الأدمن", "هل أنت متأكد من حذف هذا الأدمن؟", async () => {
                         try {
                             await deleteDoc(doc(db, "artifacts", appId, "public", "data", ADMINS_COL, id));
                             showToast("تم حذف الأدمن");
@@ -882,6 +942,7 @@
         function openServiceModal(svc) {
             activeServiceId = svc.id;
             document.getElementById("modal-success-card").classList.add("hidden");
+            document.getElementById("modal-device-locked-banner").classList.add("hidden");
             document.getElementById("registration-form").classList.remove("hidden");
             document.getElementById("reg-error").classList.add("hidden");
             renderServiceModal(svc);
@@ -922,16 +983,28 @@
 
             const closedBanner = document.getElementById("modal-closed-banner");
             const form = document.getElementById("registration-form");
+            const lockedBanner = document.getElementById("modal-device-locked-banner");
+            const lockedDetails = document.getElementById("modal-device-locked-details");
+            const deviceLock = getDeviceServiceLock(svc.id);
+
             if (svc.isClosed) {
                 closedBanner.textContent = "التسجيل في هذه الخدمة مغلق حالياً بواسطة الأدمن.";
                 closedBanner.classList.remove("hidden");
+                lockedBanner.classList.add("hidden");
                 form.classList.add("hidden");
             } else if (st.allFull) {
                 closedBanner.textContent = "اكتمل العدد المطلوب للولاد والبنات في هذه الخدمة.";
                 closedBanner.classList.remove("hidden");
+                lockedBanner.classList.add("hidden");
                 form.classList.add("hidden");
+            } else if (deviceLock && !isAdmin) {
+                closedBanner.classList.add("hidden");
+                form.classList.add("hidden");
+                lockedDetails.textContent = deviceLock.name ? `المسجل مسبقاً من هذا الجهاز: ${deviceLock.name}` : "";
+                lockedBanner.classList.remove("hidden");
             } else {
                 closedBanner.classList.add("hidden");
+                lockedBanner.classList.add("hidden");
             }
 
             document.getElementById("modal-public-boys-pill").textContent = `${st.counts.boys.length}/${st.maxBoys}`;
@@ -947,12 +1020,6 @@
         }
 
         document.getElementById("close-service-modal-btn").addEventListener("click", closeServiceModal);
-        document.getElementById("modal-register-another-btn").addEventListener("click", () => {
-            document.getElementById("modal-success-card").classList.add("hidden");
-            document.getElementById("registration-form").classList.remove("hidden");
-            document.getElementById("reg-name").value = "";
-            document.getElementById("reg-phone").value = "";
-        });
 
         document.getElementById("registration-form").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -962,6 +1029,7 @@
             const name = document.getElementById("reg-name").value.trim();
             const phoneRaw = document.getElementById("reg-phone").value.trim();
             const phone = normalizePhone(phoneRaw);
+            const normalizedName = normalizeName(name);
             const genderEl = document.querySelector('input[name="regGender"]:checked');
             const gender = genderEl ? genderEl.value : "";
 
@@ -984,7 +1052,23 @@
             const svc = services.find((s) => s.id === activeServiceId);
             if (!svc) return;
 
-            // Check cross-service exclusion
+            if (getDeviceServiceLock(svc.id) && !isAdmin) {
+                errEl.textContent = "مسموح بتسجيل واحد فقط من هذا الجهاز في الخدمة الواحدة.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+
+            const alreadyInThisService = registrations.some(
+                (r) =>
+                    r.serviceId === svc.id &&
+                    (normalizePhone(r.phone) === phone || normalizeName(r.name) === normalizedName)
+            );
+            if (alreadyInThisService) {
+                errEl.textContent = "مينفعش تسجل في نفس الخدمة أكتر من مرة — بياناتك مسجلة بالفعل في هذه الخدمة.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+
             if (svc.excludeMode === "all" || svc.excludeMode === "specific") {
                 const blockedIds =
                     svc.excludeMode === "all"
@@ -1009,6 +1093,7 @@
             try {
                 const svcRef = doc(db, "artifacts", appId, "public", "data", SERVICES_COL, svc.id);
                 const regsColRef = collection(db, "artifacts", appId, "public", "data", REGS_COL);
+                const lockDocRef = doc(db, "artifacts", appId, "public", "data", REGS_COL, `lock_${svc.id}_${phone}`);
 
                 await runTransaction(db, async (tx) => {
                     const snap = await tx.get(svcRef);
@@ -1016,9 +1101,20 @@
                     const data = snap.data();
                     if (data.isClosed) throw new Error("التسجيل مغلق في هذه الخدمة.");
 
+                    const lockSnap = await tx.get(lockDocRef);
+                    if (lockSnap.exists()) {
+                        throw new Error("مينفعش تسجل في نفس الخدمة أكتر من مرة — هذا الرقم مسجل بالفعل.");
+                    }
+
                     const currentSvcRegs = registrations.filter((r) => r.serviceId === svc.id);
-                    const duplicate = currentSvcRegs.some((r) => normalizePhone(r.phone) === phone);
-                    if (duplicate) throw new Error("هذا الرقم مسجل بالفعل في هذه الخدمة.");
+                    const duplicatePhone = currentSvcRegs.some((r) => normalizePhone(r.phone) === phone);
+                    if (duplicatePhone) {
+                        throw new Error("مينفعش تسجل في نفس الخدمة أكتر من مرة — هذا الرقم مسجل بالفعل.");
+                    }
+                    const duplicateName = currentSvcRegs.some((r) => normalizeName(r.name) === normalizedName);
+                    if (duplicateName) {
+                        throw new Error("مينفعش تسجل في نفس الخدمة أكتر من مرة — هذا الاسم مسجل بالفعل.");
+                    }
 
                     const currentBoys = currentSvcRegs.filter((r) => r.gender === "boy").length;
                     const currentGirls = currentSvcRegs.filter((r) => r.gender === "girl").length;
@@ -1032,6 +1128,12 @@
                         throw new Error("اكتمل عدد البنات في هذه الخدمة.");
                     }
 
+                    tx.set(lockDocRef, {
+                        serviceId: svc.id,
+                        phone,
+                        createdAt: Date.now()
+                    });
+
                     const newRegRef = doc(regsColRef);
                     tx.set(newRegRef, {
                         serviceId: svc.id,
@@ -1040,6 +1142,13 @@
                         gender,
                         createdAt: Date.now()
                     });
+                });
+
+                setDeviceServiceLock(svc.id, {
+                    name,
+                    phone,
+                    gender,
+                    lockedAt: Date.now()
                 });
 
                 document.getElementById("registration-form").classList.add("hidden");
@@ -1154,49 +1263,55 @@
             document.getElementById("admin-boys-heading").textContent = `الولاد (${st.counts.boys.length} / ${st.maxBoys})`;
             document.getElementById("admin-girls-heading").textContent = `البنات (${st.counts.girls.length} / ${st.maxGirls})`;
 
-            const renderRows = (arr) =>
-                arr.length
-                    ? arr
-                          .map((r, idx) => {
-                              const timeStr = r.createdAt
-                                  ? new Date(r.createdAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
-                                  : "-";
-                              return `
-                                <tr>
-                                    <td class="py-2.5 px-3 text-slate-400">${idx + 1}</td>
-                                    <td class="py-2.5 px-3 font-bold text-white">${escapeHtml(r.name)}</td>
-                                    <td class="py-2.5 px-3 font-mono text-slate-300" dir="ltr">${escapeHtml(r.phone)}</td>
-                                    <td class="py-2.5 px-3 text-slate-400 text-xs">${timeStr}</td>
-                                    <td class="py-2.5 px-3 text-center">
-                                        <button type="button" data-del-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition">
-                                            حذف
-                                        </button>
-                                    </td>
-                                </tr>
-                            `;
-                          })
-                          .join("")
-                    : `<tr><td colspan="5" class="py-4 text-center text-slate-500">لا يوجد مسجلين</td></tr>`;
+            const renderRows = (arr, tbodyId) => {
+                const tbody = document.getElementById(tbodyId);
+                if (!arr.length) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-4 px-3 text-center text-slate-500">لا يوجد مسجلين</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = arr
+                    .map((r, i) => {
+                        const timeStr = r.createdAt ? new Date(r.createdAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) : "-";
+                        return `
+                            <tr>
+                                <td class="py-2.5 px-3 text-slate-400 font-bold">${i + 1}</td>
+                                <td class="py-2.5 px-3 font-bold text-white">${escapeHtml(r.name)}</td>
+                                <td class="py-2.5 px-3 font-mono text-slate-300">${escapeHtml(r.phone)}</td>
+                                <td class="py-2.5 px-3 text-slate-400 text-xs">${timeStr}</td>
+                                <td class="py-2.5 px-3 text-center">
+                                    <button type="button" data-del-reg="${escapeHtml(r.id)}" data-del-phone="${escapeHtml(r.phone || "")}" class="px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition">
+                                        حذف
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    })
+                    .join("");
 
-            const boysBody = document.getElementById("admin-boys-tbody");
-            const girlsBody = document.getElementById("admin-girls-tbody");
-            boysBody.innerHTML = renderRows(st.counts.boys);
-            girlsBody.innerHTML = renderRows(st.counts.girls);
-
-            document.querySelectorAll("#registrants-modal [data-del-reg]").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const regId = btn.getAttribute("data-del-reg");
-                    openConfirm("حذف مسجل", "هل تريد حذف هذا الاسم من الخدمة؟", async () => {
-                        try {
-                            await deleteDoc(doc(db, "artifacts", appId, "public", "data", REGS_COL, regId));
-                            showToast("تم حذف المسجل");
-                        } catch (err) {
-                            console.error(err);
-                            showToast("تعذر حذف المسجل", "error");
-                        }
+                tbody.querySelectorAll("[data-del-reg]").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const regId = btn.getAttribute("data-del-reg");
+                        const phone = normalizePhone(btn.getAttribute("data-del-phone") || "");
+                        openConfirm("حذف مسجل", "هل أنت متأكد من حذف هذا الشخص من الخدمة؟", async () => {
+                            try {
+                                await deleteDoc(doc(db, "artifacts", appId, "public", "data", REGS_COL, regId));
+                                if (phone) {
+                                    try {
+                                        await deleteDoc(doc(db, "artifacts", appId, "public", "data", REGS_COL, `lock_${svc.id}_${phone}`));
+                                    } catch (_) {}
+                                }
+                                showToast("تم حذف المسجل");
+                            } catch (err) {
+                                console.error(err);
+                                showToast("تعذر حذف المسجل", "error");
+                            }
+                        });
                     });
                 });
-            });
+            };
+
+            renderRows(st.counts.boys, "admin-boys-tbody");
+            renderRows(st.counts.girls, "admin-girls-tbody");
         }
 
         document.getElementById("close-registrants-modal-btn").addEventListener("click", () => {
@@ -1204,25 +1319,106 @@
             document.getElementById("registrants-modal").classList.add("hidden");
         });
 
-        document.getElementById("copy-whatsapp-btn").addEventListener("click", () => {
+        document.getElementById("copy-whatsapp-btn").addEventListener("click", async () => {
             const svc = services.find((s) => s.id === activeRegistrantsServiceId);
             if (!svc) return;
             const st = getServiceStatus(svc);
-            const boysLines = st.counts.boys.map((r, i) => `${i + 1}. ${r.name}`).join("\n") || "لا يوجد";
-            const girlsLines = st.counts.girls.map((r, i) => `${i + 1}. ${r.name}`).join("\n") || "لا يوجد";
-            const text = `*${svc.title}*\n\n👦 الولاد (${st.counts.boys.length}/${st.maxBoys}):\n${boysLines}\n\n👧 البنات (${st.counts.girls.length}/${st.maxGirls}):\n${girlsLines}`;
-
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
+            const boysLines = st.counts.boys.length
+                ? st.counts.boys.map((r, i) => `${i + 1}. ${r.name}`).join("\n")
+                : "لا يوجد";
+            const girlsLines = st.counts.girls.length
+                ? st.counts.girls.map((r, i) => `${i + 1}. ${r.name}`).join("\n")
+                : "لا يوجد";
+            const text = `*${svc.title}*\n\n👦 *الولاد (${st.counts.boys.length}/${st.maxBoys}):*\n${boysLines}\n\n👧 *البنات (${st.counts.girls.length}/${st.maxGirls}):*\n${girlsLines}`;
             try {
-                document.execCommand("copy");
+                await navigator.clipboard.writeText(text);
                 showToast("تم نسخ القايمة للواتساب 📋");
-            } catch (e) {
-                showToast("تعذر النسخ", "error");
+            } catch (_) {
+                showToast("تعذر النسخ التلقائي", "error");
             }
-            document.body.removeChild(ta);
+        });
+
+        // Backup & Excel Export
+        function csvCell(val) {
+            const s = String(val ?? "").replace(/"/g, '""');
+            return `"${s}"`;
+        }
+
+        function triggerFileDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        document.getElementById("download-backup-btn").addEventListener("click", () => {
+            const backupPayload = {
+                exportedAt: new Date().toISOString(),
+                appName,
+                appId,
+                services,
+                registrations,
+                admins
+            };
+            const stamp = new Date().toISOString().slice(0, 10);
+            triggerFileDownload(
+                JSON.stringify(backupPayload, null, 2),
+                `scout-backup-${stamp}.json`,
+                "application/json;charset=utf-8"
+            );
+            showToast("تم تحميل ملف Backup بنجاح 💾");
+        });
+
+        document.getElementById("export-excel-btn").addEventListener("click", () => {
+            const selectedId = document.getElementById("export-service-select").value;
+            const targetServices =
+                selectedId === "ALL" ? services : services.filter((s) => s.id === selectedId);
+
+            if (!targetServices.length) {
+                showToast("لا توجد خدمات للتصدير", "error");
+                return;
+            }
+
+            const rows = [
+                ["الخدمة", "ملاحظات الخدمة", "النوع", "الترتيب", "الاسم", "رقم الموبايل", "وقت التسجيل"]
+            ];
+
+            targetServices.forEach((svc) => {
+                const st = getServiceStatus(svc);
+                const addGroup = (arr, genderLabel) => {
+                    if (!arr.length) {
+                        rows.push([svc.title, svc.notes || "", genderLabel, "-", "لا يوجد مسجلين", "-", "-"]);
+                        return;
+                    }
+                    arr.forEach((r, idx) => {
+                        const timeStr = r.createdAt
+                            ? new Date(r.createdAt).toLocaleString("ar-EG")
+                            : "-";
+                        rows.push([
+                            svc.title,
+                            svc.notes || "",
+                            genderLabel,
+                            idx + 1,
+                            r.name || "",
+                            `'${r.phone || ""}`,
+                            timeStr
+                        ]);
+                    });
+                };
+                addGroup(st.counts.boys, "ولد");
+                addGroup(st.counts.girls, "بنت");
+            });
+
+            const csvContent = "\uFEFF" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+            const stamp = new Date().toISOString().slice(0, 10);
+            const fileLabel = selectedId === "ALL" ? "all-services" : (targetServices[0]?.title || "service").replace(/\s+/g, "-");
+            triggerFileDownload(csvContent, `scout-registrations-${fileLabel}-${stamp}.csv`, "text/csv;charset=utf-8");
+            showToast("تم تصدير ملف Excel بنجاح 📊");
         });
 
         // Admin Auth & Tabs
@@ -1391,7 +1587,9 @@
                 });
 
                 onSnapshot(regsRef, (snap) => {
-                    registrations = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                    registrations = snap.docs
+                        .map((d) => ({ id: d.id, ...d.data() }))
+                        .filter((r) => Boolean(r.serviceId) && Boolean(r.gender));
                     renderAll();
                 }, (err) => {
                     console.error("Registrations snapshot error:", err);
