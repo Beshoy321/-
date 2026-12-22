@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">عشيرة سنة اولي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        scout: {
+                            navy: '#0f172a',
+                            blue: '#1e293b',
+                            gold: '#d97706',
+                            amber: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: radial-gradient(rgba(245, 158, 11, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(245, 158, 11, 0.08) 1px, #0f172a 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+        .modal-fade {
+            animation: fadeIn 0.2s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .toast-enter {
+            animation: slideUp 0.28s ease-out forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-2xl shadow-2xl text-white font-bold text-sm flex items-center gap-2 max-w-[92vw] text-center toast-enter">
+        <span id="toast-icon"></span>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Header -->
+    <header class="hero-pattern text-white relative overflow-hidden shadow-lg border-b-4 border-amber-500">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 py-7 sm:py-9 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-right">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-amber-400/40 text-amber-300 px-3.5 py-1 rounded-full text-xs font-bold mb-2.5">
+                    <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 8.6L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.6L12 2Z"/>
+                    </svg>
+                    <span>مجموعة ام النور الكشفية — البوابة الرسمية للخدمات</span>
+                </div>
+                <h1 id="header-app-name" class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+                    عشيرة سنة اولي
+                </h1>
+                <p class="text-slate-300 text-xs sm:text-sm font-medium mt-1.5">
+                    اختار الخدمة اللي عاوز تنزلها وسجل اسمك — الأعداد بتتحدث لايف والأماكن بتتقفل أوتوماتيك.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <span id="connection-status-badge" class="hidden px-3 py-1.5 rounded-full text-[11px] font-bold border"></span>
+                <button
+                    id="header-admin-btn"
+                    type="button"
+                    class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-amber-500 hover:text-slate-950 border border-white/20 hover:border-amber-400 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2"
+                >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span id="header-admin-label">دخول الأدمن</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+        <!-- Loading State -->
+        <div id="loading-banner" class="bg-white border border-slate-200 rounded-2xl p-6 flex items-center justify-center gap-3 text-slate-600 shadow-sm">
+            <svg class="animate-spin h-5 w-5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+            </svg>
+            <span class="font-bold text-sm">جاري تحميل الخدمات والأماكن المتاحة...</span>
+        </div>
+
+        <!-- View Mode Tabs (Visible only when Admin is logged in) -->
+        <div id="admin-nav-bar" class="hidden bg-slate-900 text-white p-2 rounded-2xl flex items-center justify-between gap-2 shadow-md">
+            <div class="flex items-center gap-1.5">
+                <button id="tab-public-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 text-slate-300 hover:text-white">
+                    عرض الخدمات للناس
+                </button>
+                <button id="tab-admin-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950">
+                    لوحة تحكم الأدمن
+                </button>
+            </div>
+            <button id="logout-admin-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white transition">
+                خروج
+            </button>
+        </div>
+
+        <!-- Public View -->
+        <section id="public-view" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-xl font-black text-slate-900">الخدمات المتاحة حالياً</h2>
+                    <p class="text-xs sm:text-sm text-slate-500">اضغط على أي خدمة عشان تسجل اسمك أو تشوف القايمة المحدثة.</p>
+                </div>
+                <span id="services-count-pill" class="self-start sm:self-auto bg-white border border-slate-200 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+                    0 خدمات
+                </span>
+            </div>
+
+            <div id="no-services-state" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm">
+                <div class="text-4xl mb-3">📋</div>
+                <h3 class="text-lg font-black text-slate-800 mb-1">لا توجد خدمات مضافة حالياً</h3>
+                <p class="text-sm text-slate-500">الأدمن هيضيف الخدمات قريب جداً.</p>
+            </div>
+
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5"></div>
+        </section>
+
+        <!-- Admin View -->
+        <section id="admin-view" class="hidden space-y-6">
+            <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-black text-amber-400 flex items-center gap-2">
+                        <span>⚙️</span> إدارة خدمات الكشافة
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                        أضف خدمات جديدة، عدّل أعداد الولاد والبنات، اقفل أو افتح التسجيل، وانسخ القوائم للواتساب.
+                    </p>
+                </div>
+                <button
+                    id="open-add-service-btn"
+                    type="button"
+                    class="px-5 py-3 rounded-2xl bg-gradient-to-l from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 shrink-0"
+                >
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>إضافة خدمة جديدة</span>
+                </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="space-y-2.5 pb-5 border-b border-slate-100">
+                    <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+                        <span>🏷️</span> اسم النظام / العشيرة
+                    </h3>
+                    <p class="text-xs text-slate-500">تقدر تغير الاسم في أي وقت وهيتحدث عند كل الناس فوراً.</p>
+                    <form id="app-name-form" class="flex flex-col sm:flex-row gap-2.5">
+                        <input
+                            id="setting-app-name"
+                            type="text"
+                            required
+                            placeholder="عشيرة سنة اولي"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-bold"
+                        />
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition shrink-0">
+                            حفظ الاسم
+                        </button>
+                    </form>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
+                            <span>👥</span> إدارة الأدمن والباسوردات
+                        </h3>
+                        <p class="text-xs text-slate-500">أضف أدمن جدد لكل واحد باسورد مختلف، أو عدّل الباسوردات الحالية.</p>
+                    </div>
+
+                    <form id="add-admin-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input id="new-admin-name" type="text" required placeholder="اسم الأدمن (مثال: قائد مارك)" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold" />
+                        <input id="new-admin-pin" type="text" required placeholder="الباسورد الخاص به" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold" />
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-sm font-black transition">
+                            + إضافة أدمن
+                        </button>
+                    </form>
+
+                    <div id="admins-list" class="space-y-2 pt-1"></div>
+                </div>
+            </div>
+
+            <div id="admin-services-list" class="space-y-4"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-10 border-t border-slate-200 bg-white">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p class="font-bold"><span id="footer-app-name">عشيرة سنة اولي</span> — معاً للخدمة ✨</p>
+            <button id="footer-admin-btn" type="button" class="text-slate-400 hover:text-slate-700 font-bold underline underline-offset-4 transition">
+                دخول الأدمن
+            </button>
+        </div>
+    </footer>
+
+    <!-- Service Registration Modal -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-slate-50 rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 modal-fade">
+            <div class="sticky top-0 z-10 bg-slate-900 text-white px-5 py-4 flex items-start justify-between gap-3 rounded-t-3xl border-b-2 border-amber-500">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="modal-service-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+                    </div>
+                    <h3 id="modal-service-title" class="text-lg sm:text-xl font-black"></h3>
+                    <p id="modal-service-notes" class="text-xs text-slate-300 mt-0.5"></p>
+                </div>
+                <button id="close-service-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition" aria-label="إغلاق">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div id="modal-boys-box" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-slate-800 text-sm">👦 الولاد</span>
+                            <span id="modal-boys-status" class="text-xs font-bold"></span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div id="modal-boys-progress" class="bg-gradient-to-l from-sky-600 to-sky-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div id="modal-girls-box" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-slate-800 text-sm">👧 البنات</span>
+                            <span id="modal-girls-status" class="text-xs font-bold"></span>
+                        </div>
+                        <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                            <div id="modal-girls-progress" class="bg-gradient-to-l from-amber-600 to-amber-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="modal-closed-banner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-center font-bold text-sm"></div>
+
+                <div id="modal-success-card" class="hidden bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-5 text-center">
+                    <div class="text-3xl mb-1.5">✅</div>
+                    <h4 id="modal-success-title" class="text-base font-black text-emerald-900 mb-1"></h4>
+                    <p class="text-xs text-emerald-800 mb-3">مكانك اتحجز واسمك نزل في القايمة تحت.</p>
+                    <button id="modal-register-another-btn" type="button" class="text-xs font-bold text-emerald-900 underline">
+                        تسجيل شخص آخر في نفس الخدمة
+                    </button>
+                </div>
+
+                <form id="registration-form" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4" novalidate>
+                    <h4 class="font-black text-slate-900 text-base border-b border-slate-100 pb-2.5">سجّل بياناتك الآن</h4>
+
+                    <div>
+                        <label for="reg-name" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">الاسم ثلاثي <span class="text-rose-500">*</span></label>
+                        <input id="reg-name" type="text" required placeholder="مثال: مارك جرجس نبيل" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none text-sm font-semibold" />
+                    </div>
+
+                    <div>
+                        <label for="reg-phone" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">رقم الموبايل / واتساب <span class="text-rose-500">*</span></label>
+                        <input id="reg-phone" type="tel" dir="ltr" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none text-sm font-semibold text-right" />
+                        <p class="text-[11px] text-slate-400 mt-1">الرقم يظهر للأدمن فقط لحماية الخصوصية.</p>
+                    </div>
+
+                    <div>
+                        <span class="block text-xs sm:text-sm font-bold text-slate-700 mb-2">النوع <span class="text-rose-500">*</span></span>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label id="reg-boy-label" class="relative flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 cursor-pointer transition hover:border-sky-400 has-[:checked]:border-sky-600 has-[:checked]:bg-sky-50">
+                                <input type="radio" name="regGender" value="boy" class="sr-only" />
+                                <span class="text-2xl mb-0.5">👦</span>
+                                <span class="font-bold text-slate-800 text-sm">ولد</span>
+                                <span id="reg-boy-badge" class="hidden mt-1 text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">اكتمل</span>
+                            </label>
+                            <label id="reg-girl-label" class="relative flex flex-col items-center justify-center p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 cursor-pointer transition hover:border-amber-400 has-[:checked]:border-amber-600 has-[:checked]:bg-amber-50">
+                                <input type="radio" name="regGender" value="girl" class="sr-only" />
+                                <span class="text-2xl mb-0.5">👧</span>
+                                <span class="font-bold text-slate-800 text-sm">بنت</span>
+                                <span id="reg-girl-badge" class="hidden mt-1 text-[10px] font-bold bg-rose-100 text-rose-700 px-2 py-0.5 rounded-full">اكتمل</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="reg-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl"></div>
+
+                    <button id="reg-submit-btn" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 text-white font-black text-sm sm:text-base shadow-lg shadow-amber-500/20 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                        تأكيد الحجز في الخدمة
+                    </button>
+                </form>
+
+                <div class="space-y-3 pt-1">
+                    <h4 class="font-black text-slate-900 text-sm">قائمة المسجلين في الخدمة (الأسماء فقط)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                                <span class="font-bold text-slate-800 text-xs sm:text-sm">👦 الولاد</span>
+                                <span id="modal-public-boys-pill" class="text-[11px] font-bold bg-sky-50 text-sky-700 px-2 py-0.5 rounded-full"></span>
+                            </div>
+                            <ol id="modal-public-boys-list" class="space-y-1.5 text-xs sm:text-sm"></ol>
+                        </div>
+                        <div class="bg-white rounded-2xl p-3.5 border border-slate-200">
+                            <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                                <span class="font-bold text-slate-800 text-xs sm:text-sm">👧 البنات</span>
+                                <span id="modal-public-girls-pill" class="text-[11px] font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full"></span>
+                            </div>
+                            <ol id="modal-public-girls-list" class="space-y-1.5 text-xs sm:text-sm"></ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Add / Edit Service Modal -->
+    <div id="service-form-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl border border-slate-200 overflow-hidden modal-fade">
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+                <h3 id="service-form-title" class="font-black text-base text-amber-400">إضافة خدمة جديدة</h3>
+                <button id="close-service-form-btn" type="button" class="text-slate-400 hover:text-white font-bold text-xl leading-none">&times;</button>
+            </div>
+            <form id="service-form" class="p-5 space-y-4">
+                <input type="hidden" id="sf-id" />
+                <div>
+                    <label for="sf-title" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">اسم الخدمة <span class="text-rose-500">*</span></label>
+                    <input id="sf-title" type="text" required placeholder="مثال: قداس عيد الميلاد / اجتماع جمعة" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold" />
+                </div>
+                <div>
+                    <label for="sf-notes" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">الموعد / المكان / ملاحظات (اختياري)</label>
+                    <input id="sf-notes" type="text" placeholder="مثال: الخميس 7 مساءً - الكنيسة الرئيسية" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="sf-max-boys" class="block text-xs font-bold text-slate-700 mb-1">العدد المطلوب (ولاد)</label>
+                        <input id="sf-max-boys" type="number" min="0" max="200" value="7" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-sky-500 outline-none text-sm font-black text-center" />
+                    </div>
+                    <div>
+                        <label for="sf-max-girls" class="block text-xs font-bold text-slate-700 mb-1">العدد المطلوب (بنات)</label>
+                        <input id="sf-max-girls" type="number" min="0" max="200" value="7" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-black text-center" />
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                    <label for="sf-exclude-mode" class="block text-xs sm:text-sm font-bold text-slate-800">
+                        ⚖️ قاعدة تكافؤ الفرص (منع التكرار)
+                    </label>
+                    <select id="sf-exclude-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none text-sm font-semibold">
+                        <option value="none">لا يوجد منع (متاح للجميع)</option>
+                        <option value="all">منع المسجلين في أي خدمة أخرى</option>
+                        <option value="specific">منع المسجلين في خدمات محددة</option>
+                    </select>
+                    <div id="sf-excluded-services-wrap" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 max-h-40 overflow-y-auto">
+                        <p class="text-[11px] font-bold text-slate-500">اختار الخدمات اللي عاوز تمنع المسجلين فيها:</p>
+                        <div id="sf-excluded-services-list" class="space-y-1.5"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                    <button id="sf-submit-btn" type="submit" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                        حفظ الخدمة
+                    </button>
+                    <button id="sf-cancel-btn" type="button" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin View Registrants Modal -->
+    <div id="registrants-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-slate-900 text-white rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-700 modal-fade">
+            <div class="sticky top-0 z-10 bg-slate-900 border-b border-slate-800 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 id="reg-modal-title" class="font-black text-lg text-amber-400"></h3>
+                    <p id="reg-modal-notes" class="text-xs text-slate-400"></p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="copy-whatsapp-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+                        <span>📋</span> نسخ القايمة للواتساب
+                    </button>
+                    <button id="close-registrants-modal-btn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center font-bold">
+                        &times;
+                    </button>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-6 space-y-6">
+                <div>
+                    <h4 id="admin-boys-heading" class="text-sm font-bold text-sky-400 mb-2">الولاد</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-slate-300">
+                                <tr>
+                                    <th class="py-2.5 px-3">#</th>
+                                    <th class="py-2.5 px-3">الاسم</th>
+                                    <th class="py-2.5 px-3">الموبايل</th>
+                                    <th class="py-2.5 px-3">الوقت</th>
+                                    <th class="py-2.5 px-3 text-center">حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-boys-tbody" class="divide-y divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div>
+                    <h4 id="admin-girls-heading" class="text-sm font-bold text-amber-400 mb-2">البنات</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-slate-800 text-slate-300">
+                                <tr>
+                                    <th class="py-2.5 px-3">#</th>
+                                    <th class="py-2.5 px-3">الاسم</th>
+                                    <th class="py-2.5 px-3">الموبايل</th>
+                                    <th class="py-2.5 px-3">الوقت</th>
+                                    <th class="py-2.5 px-3 text-center">حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-girls-tbody" class="divide-y divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin PIN Modal -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-slate-200 text-center modal-fade">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-800 flex items-center justify-center mx-auto mb-3 text-2xl">
+                🔐
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-1">دخول الأدمن</h3>
+            <p class="text-xs text-slate-500 mb-4">اكتب الباسورد الخاص بك (الافتراضي: 1234)</p>
+            <form id="admin-pin-form" class="space-y-3">
+                <input
+                    id="admin-pin-input"
+                    type="password"
+                    inputmode="numeric"
+                    placeholder="****"
+                    class="w-full text-center tracking-[0.5em] text-xl font-black px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-amber-500 outline-none"
+                    required
+                />
+                <p id="admin-pin-error" class="hidden text-xs font-bold text-rose-600">الرقم السري غير صحيح.</p>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="submit" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">دخول</button>
+                    <button id="close-pin-modal-btn" type="button" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-[80] hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-sm shadow-2xl border border-slate-200 text-center modal-fade">
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3 text-2xl">
+                🗑️
+            </div>
+            <h3 id="confirm-title" class="text-lg font-black text-slate-900 mb-1">تأكيد الحذف</h3>
+            <p id="confirm-message" class="text-sm text-slate-600 mb-5"></p>
+            <div class="grid grid-cols-2 gap-2">
+                <button id="confirm-yes-btn" type="button" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition">أيوه، نفّذ</button>
+                <button id="confirm-no-btn" type="button" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            runTransaction
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const DEFAULT_APP_NAME = "عشيرة سنة اولي";
+        const DEFAULT_ADMIN_PIN = "1234";
+        const SERVICES_COL = "services";
+        const REGS_COL = "service_registrations";
+        const SETTINGS_COL = "app_settings";
+        const ADMINS_COL = "app_admins";
+
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyBTkR-tXe2P33-ZAdHsuSYFHZNP3WdSerU",
+            authDomain: "clan-1-a92bd.firebaseapp.com",
+            projectId: "clan-1-a92bd",
+            storageBucket: "clan-1-a92bd.firebasestorage.app",
+            messagingSenderId: "917774315176",
+            appId: "1:917774315176:web:392a1000c74be7bbf95c9d"
+        };
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "scout-services-prod";
+        const firebaseConfig = MANUAL_FIREBASE_CONFIG;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let isAdmin = false;
+        let currentAdminName = "";
+        let adminTabMode = "admin";
+        let appName = DEFAULT_APP_NAME;
+        let admins = [];
+        let services = [];
+        let registrations = [];
+        let activeServiceId = null;
+        let activeRegistrantsServiceId = null;
+        let pendingConfirmCallback = null;
+        let seededDefault = false;
+        let seededDefaultAdmin = false;
+
+        function setStatusBadge(online) {
+            const el = document.getElementById("connection-status-badge");
+            if (!el) return;
+            el.classList.remove("hidden");
+            if (online) {
+                el.className = "px-3 py-1.5 rounded-full text-[11px] font-bold border bg-emerald-500/15 text-emerald-300 border-emerald-400/30";
+                el.textContent = "🟢 أونلاين (محفوظ للجميع)";
+            } else {
+                el.className = "px-3 py-1.5 rounded-full text-[11px] font-bold border bg-amber-500/15 text-amber-300 border-amber-400/30";
+                el.textContent = "🟡 جارٍ الاتصال...";
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function normalizePhone(phone) {
+            return String(phone || "").replace(/\D/g, "");
+        }
+
+        function showToast(message, type = "success") {
+            const toast = document.getElementById("toast");
+            const icon = document.getElementById("toast-icon");
+            const msg = document.getElementById("toast-message");
+            toast.classList.remove("hidden", "bg-emerald-600", "bg-rose-600", "bg-slate-800");
+            if (type === "success") {
+                toast.classList.add("bg-emerald-600");
+                icon.textContent = "✅";
+            } else if (type === "error") {
+                toast.classList.add("bg-rose-600");
+                icon.textContent = "⚠️";
+            } else {
+                toast.classList.add("bg-slate-800");
+                icon.textContent = "ℹ️";
+            }
+            msg.textContent = message;
+            clearTimeout(showToast._timer);
+            showToast._timer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3400);
+        }
+
+        function openConfirm(title, message, onYes) {
+            document.getElementById("confirm-title").textContent = title;
+            document.getElementById("confirm-message").textContent = message;
+            pendingConfirmCallback = onYes;
+            document.getElementById("confirm-modal").classList.remove("hidden");
+        }
+
+        document.getElementById("confirm-no-btn").addEventListener("click", () => {
+            pendingConfirmCallback = null;
+            document.getElementById("confirm-modal").classList.add("hidden");
+        });
+
+        document.getElementById("confirm-yes-btn").addEventListener("click", async () => {
+            const cb = pendingConfirmCallback;
+            pendingConfirmCallback = null;
+            document.getElementById("confirm-modal").classList.add("hidden");
+            if (cb) await cb();
+        });
+
+        function renderAppName() {
+            document.getElementById("page-title").textContent = appName;
+            document.getElementById("header-app-name").textContent = appName;
+            document.getElementById("footer-app-name").textContent = appName;
+            const input = document.getElementById("setting-app-name");
+            if (input && document.activeElement !== input) {
+                input.value = appName;
+            }
+        }
+
+        function getServiceCounts(serviceId) {
+            const list = registrations.filter((r) => r.serviceId === serviceId);
+            const boys = list.filter((r) => r.gender === "boy").sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            const girls = list.filter((r) => r.gender === "girl").sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            return { boys, girls, total: boys.length + girls.length };
+        }
+
+        function getServiceStatus(service) {
+            const counts = getServiceCounts(service.id);
+            const maxBoys = Number(service.maxBoys) || 0;
+            const maxGirls = Number(service.maxGirls) || 0;
+            const boysFull = counts.boys.length >= maxBoys;
+            const girlsFull = counts.girls.length >= maxGirls;
+            const allFull = boysFull && girlsFull;
+            const isClosed = Boolean(service.isClosed) || allFull;
+            return { counts, maxBoys, maxGirls, boysFull, girlsFull, allFull, isClosed };
+        }
+
+        function renderAll() {
+            renderPublicServices();
+            if (isAdmin) {
+                renderAdminServices();
+                renderAdminsList();
+            }
+            if (activeServiceId) {
+                const svc = services.find((s) => s.id === activeServiceId);
+                if (svc) {
+                    renderServiceModal(svc);
+                } else {
+                    closeServiceModal();
+                }
+            }
+            if (activeRegistrantsServiceId) {
+                const svc = services.find((s) => s.id === activeRegistrantsServiceId);
+                if (svc) {
+                    renderRegistrantsModal(svc);
+                } else {
+                    document.getElementById("registrants-modal").classList.add("hidden");
+                    activeRegistrantsServiceId = null;
+                }
+            }
+        }
+
+        function renderPublicServices() {
+            const grid = document.getElementById("services-grid");
+            const emptyState = document.getElementById("no-services-state");
+            const pill = document.getElementById("services-count-pill");
+            pill.textContent = `${services.length} ${services.length === 1 ? "خدمة" : "خدمات"}`;
+
+            if (!services.length) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+            emptyState.classList.add("hidden");
+
+            grid.innerHTML = services
+                .map((svc) => {
+                    const st = getServiceStatus(svc);
+                    const boysPct = st.maxBoys > 0 ? Math.min(100, Math.round((st.counts.boys.length / st.maxBoys) * 100)) : 100;
+                    const girlsPct = st.maxGirls > 0 ? Math.min(100, Math.round((st.counts.girls.length / st.maxGirls) * 100)) : 100;
+
+                    let badgeHtml = `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">متاح للتسجيل</span>`;
+                    if (svc.isClosed) {
+                        badgeHtml = `<span class="text-[11px] font-bold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">مغلق مؤقتاً</span>`;
+                    } else if (st.allFull) {
+                        badgeHtml = `<span class="text-[11px] font-bold bg-rose-100 text-rose-700 px-2.5 py-0.5 rounded-full">اكتمل العدد</span>`;
+                    }
+
+                    return `
+                        <button
+                            type="button"
+                            data-open-service="${escapeHtml(svc.id)}"
+                            class="text-right bg-white hover:border-amber-400 rounded-3xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4 group"
+                        >
+                            <div class="space-y-1.5">
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-lg font-black text-slate-900 group-hover:text-amber-700 transition">${escapeHtml(svc.title)}</h3>
+                                    ${badgeHtml}
+                                </div>
+                                ${svc.notes ? `<p class="text-xs text-slate-500">${escapeHtml(svc.notes)}</p>` : ""}
+                            </div>
+
+                            <div class="space-y-2.5">
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700">👦 الولاد</span>
+                                        <span class="${st.boysFull ? "text-rose-600" : "text-sky-700"}">${st.counts.boys.length} / ${st.maxBoys}</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                        <div class="bg-sky-500 h-full rounded-full" style="width: ${boysPct}%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold mb-1">
+                                        <span class="text-slate-700">👧 البنات</span>
+                                        <span class="${st.girlsFull ? "text-rose-600" : "text-amber-700"}">${st.counts.girls.length} / ${st.maxGirls}</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                                        <div class="bg-amber-500 h-full rounded-full" style="width: ${girlsPct}%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </button>
+                    `;
+                })
+                .join("");
+
+            grid.querySelectorAll("[data-open-service]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const id = btn.getAttribute("data-open-service");
+                    const svc = services.find((s) => s.id === id);
+                    if (svc) openServiceModal(svc);
+                });
+            });
+        }
+
+        function renderAdminServices() {
+            const container = document.getElementById("admin-services-list");
+            if (!services.length) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center text-slate-500 border border-slate-200">لا توجد خدمات بعد.</div>`;
+                return;
+            }
+
+            container.innerHTML = services
+                .map((svc) => {
+                    const st = getServiceStatus(svc);
+                    return `
+                        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="text-lg font-black text-slate-900">${escapeHtml(svc.title)}</h3>
+                                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${svc.isClosed ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"}">
+                                        ${svc.isClosed ? "مغلق" : "مفتوح"}
+                                    </span>
+                                </div>
+                                ${svc.notes ? `<p class="text-xs text-slate-500">${escapeHtml(svc.notes)}</p>` : ""}
+                                <p class="text-xs font-bold text-slate-700 pt-1">
+                                    👦 الولاد: ${st.counts.boys.length}/${st.maxBoys} &nbsp;|&nbsp; 👧 البنات: ${st.counts.girls.length}/${st.maxGirls}
+                                </p>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" data-view-regs="${escapeHtml(svc.id)}" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+                                    المسجلين (${st.counts.total})
+                                </button>
+                                <button type="button" data-edit-svc="${escapeHtml(svc.id)}" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                                    تعديل
+                                </button>
+                                <button type="button" data-toggle-svc="${escapeHtml(svc.id)}" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                                    ${svc.isClosed ? "فتح التسجيل" : "قفل التسجيل"}
+                                </button>
+                                <button type="button" data-del-svc="${escapeHtml(svc.id)}" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                })
+                .join("");
+
+            container.querySelectorAll("[data-view-regs]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    activeRegistrantsServiceId = btn.getAttribute("data-view-regs");
+                    const svc = services.find((s) => s.id === activeRegistrantsServiceId);
+                    if (svc) {
+                        renderRegistrantsModal(svc);
+                        document.getElementById("registrants-modal").classList.remove("hidden");
+                    }
+                });
+            });
+
+            container.querySelectorAll("[data-edit-svc]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const svc = services.find((s) => s.id === btn.getAttribute("data-edit-svc"));
+                    if (svc) openServiceFormModal(svc);
+                });
+            });
+
+            container.querySelectorAll("[data-toggle-svc]").forEach((btn) => {
+                btn.addEventListener("click", async () => {
+                    const svc = services.find((s) => s.id === btn.getAttribute("data-toggle-svc"));
+                    if (!svc) return;
+                    try {
+                        await updateDoc(doc(db, "artifacts", appId, "public", "data", SERVICES_COL, svc.id), {
+                            isClosed: !svc.isClosed,
+                            lastUpdated: Date.now()
+                        });
+                        showToast(svc.isClosed ? "تم فتح التسجيل" : "تم قفل التسجيل", "info");
+                    } catch (err) {
+                        console.error(err);
+                        showToast("تعذر تحديث حالة الخدمة", "error");
+                    }
+                });
+            });
+
+            container.querySelectorAll("[data-del-svc]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const svc = services.find((s) => s.id === btn.getAttribute("data-del-svc"));
+                    if (!svc) return;
+                    openConfirm("حذف الخدمة", `هل أنت متأكد من حذف "${svc.title}"؟`, async () => {
+                        try {
+                            await deleteDoc(doc(db, "artifacts", appId, "public", "data", SERVICES_COL, svc.id));
+                            showToast("تم حذف الخدمة");
+                        } catch (err) {
+                            console.error(err);
+                            showToast("تعذر حذف الخدمة", "error");
+                        }
+                    });
+                });
+            });
+        }
+
+        function renderAdminsList() {
+            const list = document.getElementById("admins-list");
+            if (!list) return;
+            if (!admins.length) {
+                list.innerHTML = `<p class="text-xs text-slate-400">جاري تحميل حسابات الأدمن...</p>`;
+                return;
+            }
+            list.innerHTML = admins
+                .map(
+                    (adm) => `
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2.5 text-xs sm:text-sm">
+                        <div>
+                            <span class="font-black text-slate-900">${escapeHtml(adm.name || "أدمن")}</span>
+                            <span class="text-slate-400 mr-2 font-mono">PIN: ${escapeHtml(adm.pin || "")}</span>
+                        </div>
+                        ${
+                            admins.length > 1
+                                ? `<button type="button" data-del-admin="${escapeHtml(adm.id)}" class="px-3 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs">حذف</button>`
+                                : `<span class="text-[11px] text-slate-400 font-bold">أساسي</span>`
+                        }
+                    </div>
+                `
+                )
+                .join("");
+
+            list.querySelectorAll("[data-del-admin]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const id = btn.getAttribute("data-del-admin");
+                    openConfirm("حذف حساب أدمن", "هل تريد حذف هذا الحساب؟", async () => {
+                        try {
+                            await deleteDoc(doc(db, "artifacts", appId, "public", "data", ADMINS_COL, id));
+                            showToast("تم حذف الأدمن");
+                        } catch (err) {
+                            console.error(err);
+                            showToast("تعذر حذف الأدمن", "error");
+                        }
+                    });
+                });
+            });
+        }
+
+        function openServiceModal(svc) {
+            activeServiceId = svc.id;
+            document.getElementById("modal-success-card").classList.add("hidden");
+            document.getElementById("registration-form").classList.remove("hidden");
+            document.getElementById("reg-error").classList.add("hidden");
+            renderServiceModal(svc);
+            document.getElementById("service-modal").classList.remove("hidden");
+        }
+
+        function closeServiceModal() {
+            activeServiceId = null;
+            document.getElementById("service-modal").classList.add("hidden");
+        }
+
+        function renderServiceModal(svc) {
+            const st = getServiceStatus(svc);
+            document.getElementById("modal-service-title").textContent = svc.title;
+            document.getElementById("modal-service-notes").textContent = svc.notes || "";
+
+            const badge = document.getElementById("modal-service-badge");
+            if (svc.isClosed) {
+                badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-200";
+                badge.textContent = "مغلق مؤقتاً";
+            } else if (st.allFull) {
+                badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300";
+                badge.textContent = "مكتمل";
+            } else {
+                badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300";
+                badge.textContent = "متاح للتسجيل";
+            }
+
+            const boysPct = st.maxBoys > 0 ? Math.min(100, Math.round((st.counts.boys.length / st.maxBoys) * 100)) : 100;
+            const girlsPct = st.maxGirls > 0 ? Math.min(100, Math.round((st.counts.girls.length / st.maxGirls) * 100)) : 100;
+            document.getElementById("modal-boys-status").textContent = `${st.counts.boys.length} / ${st.maxBoys}`;
+            document.getElementById("modal-girls-status").textContent = `${st.counts.girls.length} / ${st.maxGirls}`;
+            document.getElementById("modal-boys-progress").style.width = `${boysPct}%`;
+            document.getElementById("modal-girls-progress").style.width = `${girlsPct}%`;
+
+            document.getElementById("reg-boy-badge").classList.toggle("hidden", !st.boysFull);
+            document.getElementById("reg-girl-badge").classList.toggle("hidden", !st.girlsFull);
+
+            const closedBanner = document.getElementById("modal-closed-banner");
+            const form = document.getElementById("registration-form");
+            if (svc.isClosed) {
+                closedBanner.textContent = "التسجيل في هذه الخدمة مغلق حالياً بواسطة الأدمن.";
+                closedBanner.classList.remove("hidden");
+                form.classList.add("hidden");
+            } else if (st.allFull) {
+                closedBanner.textContent = "اكتمل العدد المطلوب للولاد والبنات في هذه الخدمة.";
+                closedBanner.classList.remove("hidden");
+                form.classList.add("hidden");
+            } else {
+                closedBanner.classList.add("hidden");
+            }
+
+            document.getElementById("modal-public-boys-pill").textContent = `${st.counts.boys.length}/${st.maxBoys}`;
+            document.getElementById("modal-public-girls-pill").textContent = `${st.counts.girls.length}/${st.maxGirls}`;
+
+            document.getElementById("modal-public-boys-list").innerHTML = st.counts.boys.length
+                ? st.counts.boys.map((r, i) => `<li class="flex items-center gap-2 text-slate-800 font-semibold"><span class="text-slate-400 font-bold">${i + 1}.</span><span>${escapeHtml(r.name)}</span></li>`).join("")
+                : `<li class="text-slate-400 text-xs">لا يوجد مسجلين بعد</li>`;
+
+            document.getElementById("modal-public-girls-list").innerHTML = st.counts.girls.length
+                ? st.counts.girls.map((r, i) => `<li class="flex items-center gap-2 text-slate-800 font-semibold"><span class="text-slate-400 font-bold">${i + 1}.</span><span>${escapeHtml(r.name)}</span></li>`).join("")
+                : `<li class="text-slate-400 text-xs">لا يوجد مسجلين بعد</li>`;
+        }
+
+        document.getElementById("close-service-modal-btn").addEventListener("click", closeServiceModal);
+        document.getElementById("modal-register-another-btn").addEventListener("click", () => {
+            document.getElementById("modal-success-card").classList.add("hidden");
+            document.getElementById("registration-form").classList.remove("hidden");
+            document.getElementById("reg-name").value = "";
+            document.getElementById("reg-phone").value = "";
+        });
+
+        document.getElementById("registration-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const errEl = document.getElementById("reg-error");
+            errEl.classList.add("hidden");
+
+            const name = document.getElementById("reg-name").value.trim();
+            const phoneRaw = document.getElementById("reg-phone").value.trim();
+            const phone = normalizePhone(phoneRaw);
+            const genderEl = document.querySelector('input[name="regGender"]:checked');
+            const gender = genderEl ? genderEl.value : "";
+
+            if (!name || name.split(/\s+/).length < 2) {
+                errEl.textContent = "من فضلك اكتب الاسم ثلاثي أو ثنائي واضح.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+            if (phone.length < 10) {
+                errEl.textContent = "من فضلك اكتب رقم موبايل صحيح.";
+                errEl.classList.remove("hidden");
+                return;
+            }
+            if (!gender) {
+                errEl.textContent = "من فضلك اختار النوع (ولد أو بنت).";
+                errEl.classList.remove("hidden");
+                return;
+            }
+
+            const svc = services.find((s) => s.id === activeServiceId);
+            if (!svc) return;
+
+            // Check cross-service exclusion
+            if (svc.excludeMode === "all" || svc.excludeMode === "specific") {
+                const blockedIds =
+                    svc.excludeMode === "all"
+                        ? services.filter((s) => s.id !== svc.id).map((s) => s.id)
+                        : Array.isArray(svc.excludedServiceIds)
+                        ? svc.excludedServiceIds
+                        : [];
+                const alreadyInBlocked = registrations.some(
+                    (r) => blockedIds.includes(r.serviceId) && normalizePhone(r.phone) === phone
+                );
+                if (alreadyInBlocked) {
+                    errEl.textContent = "عذراً، هذا الرقم مسجل بالفعل في خدمة أخرى ضمن قاعدة تكافؤ الفرص.";
+                    errEl.classList.remove("hidden");
+                    return;
+                }
+            }
+
+            const submitBtn = document.getElementById("reg-submit-btn");
+            submitBtn.disabled = true;
+            submitBtn.textContent = "جاري تأكيد الحجز...";
+
+            try {
+                const svcRef = doc(db, "artifacts", appId, "public", "data", SERVICES_COL, svc.id);
+                const regsColRef = collection(db, "artifacts", appId, "public", "data", REGS_COL);
+
+                await runTransaction(db, async (tx) => {
+                    const snap = await tx.get(svcRef);
+                    if (!snap.exists()) throw new Error("الخدمة غير موجودة.");
+                    const data = snap.data();
+                    if (data.isClosed) throw new Error("التسجيل مغلق في هذه الخدمة.");
+
+                    const currentSvcRegs = registrations.filter((r) => r.serviceId === svc.id);
+                    const duplicate = currentSvcRegs.some((r) => normalizePhone(r.phone) === phone);
+                    if (duplicate) throw new Error("هذا الرقم مسجل بالفعل في هذه الخدمة.");
+
+                    const currentBoys = currentSvcRegs.filter((r) => r.gender === "boy").length;
+                    const currentGirls = currentSvcRegs.filter((r) => r.gender === "girl").length;
+                    const maxBoys = Number(data.maxBoys) || 0;
+                    const maxGirls = Number(data.maxGirls) || 0;
+
+                    if (gender === "boy" && currentBoys >= maxBoys) {
+                        throw new Error("اكتمل عدد الولاد في هذه الخدمة.");
+                    }
+                    if (gender === "girl" && currentGirls >= maxGirls) {
+                        throw new Error("اكتمل عدد البنات في هذه الخدمة.");
+                    }
+
+                    const newRegRef = doc(regsColRef);
+                    tx.set(newRegRef, {
+                        serviceId: svc.id,
+                        name,
+                        phone,
+                        gender,
+                        createdAt: Date.now()
+                    });
+                });
+
+                document.getElementById("registration-form").classList.add("hidden");
+                document.getElementById("modal-success-title").textContent = `تم تسجيل ${name} بنجاح!`;
+                document.getElementById("modal-success-card").classList.remove("hidden");
+                showToast("تم تأكيد حجزك بنجاح 🎉");
+            } catch (err) {
+                errEl.textContent = err.message || "تعذر إتمام التسجيل.";
+                errEl.classList.remove("hidden");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "تأكيد الحجز في الخدمة";
+            }
+        });
+
+        function openServiceFormModal(svc = null) {
+            document.getElementById("sf-id").value = svc ? svc.id : "";
+            document.getElementById("service-form-title").textContent = svc ? "تعديل الخدمة" : "إضافة خدمة جديدة";
+            document.getElementById("sf-title").value = svc ? svc.title : "";
+            document.getElementById("sf-notes").value = svc ? svc.notes || "" : "";
+            document.getElementById("sf-max-boys").value = svc ? svc.maxBoys : 7;
+            document.getElementById("sf-max-girls").value = svc ? svc.maxGirls : 7;
+            const mode = svc && svc.excludeMode ? svc.excludeMode : "none";
+            document.getElementById("sf-exclude-mode").value = mode;
+            renderExcludedServicesCheckboxes(svc ? svc.id : null, svc ? svc.excludedServiceIds || [] : []);
+            toggleExcludedServicesBox();
+            document.getElementById("service-form-modal").classList.remove("hidden");
+        }
+
+        function renderExcludedServicesCheckboxes(currentId, selectedIds) {
+            const list = document.getElementById("sf-excluded-services-list");
+            const others = services.filter((s) => s.id !== currentId);
+            if (!others.length) {
+                list.innerHTML = `<p class="text-xs text-slate-400">لا توجد خدمات أخرى.</p>`;
+                return;
+            }
+            list.innerHTML = others
+                .map((s) => {
+                    const checked = selectedIds.includes(s.id) ? "checked" : "";
+                    return `
+                        <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <input type="checkbox" value="${escapeHtml(s.id)}" ${checked} class="rounded border-slate-300" />
+                            <span>${escapeHtml(s.title)}</span>
+                        </label>
+                    `;
+                })
+                .join("");
+        }
+
+        function toggleExcludedServicesBox() {
+            const mode = document.getElementById("sf-exclude-mode").value;
+            document.getElementById("sf-excluded-services-wrap").classList.toggle("hidden", mode !== "specific");
+        }
+
+        document.getElementById("sf-exclude-mode").addEventListener("change", toggleExcludedServicesBox);
+        document.getElementById("open-add-service-btn").addEventListener("click", () => openServiceFormModal(null));
+        document.getElementById("close-service-form-btn").addEventListener("click", () => document.getElementById("service-form-modal").classList.add("hidden"));
+        document.getElementById("sf-cancel-btn").addEventListener("click", () => document.getElementById("service-form-modal").classList.add("hidden"));
+
+        document.getElementById("service-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const id = document.getElementById("sf-id").value;
+            const title = document.getElementById("sf-title").value.trim();
+            const notes = document.getElementById("sf-notes").value.trim();
+            const maxBoys = Math.max(0, Number(document.getElementById("sf-max-boys").value) || 0);
+            const maxGirls = Math.max(0, Number(document.getElementById("sf-max-girls").value) || 0);
+            const excludeMode = document.getElementById("sf-exclude-mode").value;
+            const excludedServiceIds = Array.from(
+                document.querySelectorAll('#sf-excluded-services-list input[type="checkbox"]:checked')
+            ).map((cb) => cb.value);
+
+            if (!title) return;
+
+            try {
+                const colRef = collection(db, "artifacts", appId, "public", "data", SERVICES_COL);
+                if (id) {
+                    await updateDoc(doc(colRef, id), {
+                        title,
+                        notes,
+                        maxBoys,
+                        maxGirls,
+                        excludeMode,
+                        excludedServiceIds,
+                        lastUpdated: Date.now()
+                    });
+                    showToast("تم تعديل الخدمة");
+                } else {
+                    await addDoc(colRef, {
+                        title,
+                        notes,
+                        maxBoys,
+                        maxGirls,
+                        excludeMode,
+                        excludedServiceIds,
+                        isClosed: false,
+                        createdAt: Date.now(),
+                        lastUpdated: Date.now()
+                    });
+                    showToast("تم إضافة الخدمة");
+                }
+                document.getElementById("service-form-modal").classList.add("hidden");
+            } catch (err) {
+                console.error(err);
+                showToast("تعذر حفظ الخدمة", "error");
+            }
+        });
+
+        function renderRegistrantsModal(svc) {
+            const st = getServiceStatus(svc);
+            document.getElementById("reg-modal-title").textContent = svc.title;
+            document.getElementById("reg-modal-notes").textContent = svc.notes || "";
+            document.getElementById("admin-boys-heading").textContent = `الولاد (${st.counts.boys.length} / ${st.maxBoys})`;
+            document.getElementById("admin-girls-heading").textContent = `البنات (${st.counts.girls.length} / ${st.maxGirls})`;
+
+            const renderRows = (arr) =>
+                arr.length
+                    ? arr
+                          .map((r, idx) => {
+                              const timeStr = r.createdAt
+                                  ? new Date(r.createdAt).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+                                  : "-";
+                              return `
+                                <tr>
+                                    <td class="py-2.5 px-3 text-slate-400">${idx + 1}</td>
+                                    <td class="py-2.5 px-3 font-bold text-white">${escapeHtml(r.name)}</td>
+                                    <td class="py-2.5 px-3 font-mono text-slate-300" dir="ltr">${escapeHtml(r.phone)}</td>
+                                    <td class="py-2.5 px-3 text-slate-400 text-xs">${timeStr}</td>
+                                    <td class="py-2.5 px-3 text-center">
+                                        <button type="button" data-del-reg="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition">
+                                            حذف
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
+                          })
+                          .join("")
+                    : `<tr><td colspan="5" class="py-4 text-center text-slate-500">لا يوجد مسجلين</td></tr>`;
+
+            const boysBody = document.getElementById("admin-boys-tbody");
+            const girlsBody = document.getElementById("admin-girls-tbody");
+            boysBody.innerHTML = renderRows(st.counts.boys);
+            girlsBody.innerHTML = renderRows(st.counts.girls);
+
+            document.querySelectorAll("#registrants-modal [data-del-reg]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const regId = btn.getAttribute("data-del-reg");
+                    openConfirm("حذف مسجل", "هل تريد حذف هذا الاسم من الخدمة؟", async () => {
+                        try {
+                            await deleteDoc(doc(db, "artifacts", appId, "public", "data", REGS_COL, regId));
+                            showToast("تم حذف المسجل");
+                        } catch (err) {
+                            console.error(err);
+                            showToast("تعذر حذف المسجل", "error");
+                        }
+                    });
+                });
+            });
+        }
+
+        document.getElementById("close-registrants-modal-btn").addEventListener("click", () => {
+            activeRegistrantsServiceId = null;
+            document.getElementById("registrants-modal").classList.add("hidden");
+        });
+
+        document.getElementById("copy-whatsapp-btn").addEventListener("click", () => {
+            const svc = services.find((s) => s.id === activeRegistrantsServiceId);
+            if (!svc) return;
+            const st = getServiceStatus(svc);
+            const boysLines = st.counts.boys.map((r, i) => `${i + 1}. ${r.name}`).join("\n") || "لا يوجد";
+            const girlsLines = st.counts.girls.map((r, i) => `${i + 1}. ${r.name}`).join("\n") || "لا يوجد";
+            const text = `*${svc.title}*\n\n👦 الولاد (${st.counts.boys.length}/${st.maxBoys}):\n${boysLines}\n\n👧 البنات (${st.counts.girls.length}/${st.maxGirls}):\n${girlsLines}`;
+
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand("copy");
+                showToast("تم نسخ القايمة للواتساب 📋");
+            } catch (e) {
+                showToast("تعذر النسخ", "error");
+            }
+            document.body.removeChild(ta);
+        });
+
+        // Admin Auth & Tabs
+        function openPinModal() {
+            if (isAdmin) {
+                switchAdminTab("admin");
+                return;
+            }
+            document.getElementById("admin-pin-input").value = "";
+            document.getElementById("admin-pin-error").classList.add("hidden");
+            document.getElementById("admin-pin-modal").classList.remove("hidden");
+            document.getElementById("admin-pin-input").focus();
+        }
+
+        function switchAdminTab(mode) {
+            adminTabMode = mode;
+            document.getElementById("admin-nav-bar").classList.toggle("hidden", !isAdmin);
+            document.getElementById("public-view").classList.toggle("hidden", isAdmin && mode === "admin");
+            document.getElementById("admin-view").classList.toggle("hidden", !(isAdmin && mode === "admin"));
+            document.getElementById("header-admin-label").textContent = isAdmin ? `أدمن: ${currentAdminName}` : "دخول الأدمن";
+
+            const tabPub = document.getElementById("tab-public-btn");
+            const tabAdm = document.getElementById("tab-admin-btn");
+            if (mode === "admin") {
+                tabAdm.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950";
+                tabPub.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 text-slate-300 hover:text-white";
+            } else {
+                tabPub.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-amber-500 text-slate-950";
+                tabAdm.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition bg-slate-800 text-slate-300 hover:text-white";
+            }
+            renderAll();
+        }
+
+        document.getElementById("header-admin-btn").addEventListener("click", openPinModal);
+        document.getElementById("footer-admin-btn").addEventListener("click", openPinModal);
+        document.getElementById("close-pin-modal-btn").addEventListener("click", () => document.getElementById("admin-pin-modal").classList.add("hidden"));
+        document.getElementById("tab-public-btn").addEventListener("click", () => switchAdminTab("public"));
+        document.getElementById("tab-admin-btn").addEventListener("click", () => switchAdminTab("admin"));
+        document.getElementById("logout-admin-btn").addEventListener("click", () => {
+            isAdmin = false;
+            currentAdminName = "";
+            switchAdminTab("public");
+            showToast("تم تسجيل الخروج", "info");
+        });
+
+        document.getElementById("admin-pin-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const pin = document.getElementById("admin-pin-input").value.trim();
+            const matched = admins.find((a) => String(a.pin) === pin);
+            if (matched || (!admins.length && pin === DEFAULT_ADMIN_PIN)) {
+                isAdmin = true;
+                currentAdminName = matched ? matched.name : "الأدمن الرئيسي";
+                document.getElementById("admin-pin-modal").classList.add("hidden");
+                switchAdminTab("admin");
+                showToast(`أهلاً ${currentAdminName}`);
+            } else {
+                document.getElementById("admin-pin-error").classList.remove("hidden");
+            }
+        });
+
+        document.getElementById("app-name-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const newName = document.getElementById("setting-app-name").value.trim();
+            if (!newName) return;
+            try {
+                await setDoc(
+                    doc(db, "artifacts", appId, "public", "data", SETTINGS_COL, "general"),
+                    { appName: newName, updatedAt: Date.now() },
+                    { merge: true }
+                );
+                showToast("تم حفظ اسم العشيرة");
+            } catch (err) {
+                console.error(err);
+                showToast("تعذر حفظ الاسم", "error");
+            }
+        });
+
+        document.getElementById("add-admin-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const name = document.getElementById("new-admin-name").value.trim();
+            const pin = document.getElementById("new-admin-pin").value.trim();
+            if (!name || !pin) return;
+            try {
+                await addDoc(collection(db, "artifacts", appId, "public", "data", ADMINS_COL), {
+                    name,
+                    pin,
+                    createdAt: Date.now()
+                });
+                document.getElementById("new-admin-name").value = "";
+                document.getElementById("new-admin-pin").value = "";
+                showToast("تم إضافة الأدمن");
+            } catch (err) {
+                console.error(err);
+                showToast("تعذر إضافة الأدمن", "error");
+            }
+        });
+
+        async function initApp() {
+            setStatusBadge(false);
+            try {
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
+                setStatusBadge(true);
+
+                const servicesRef = collection(db, "artifacts", appId, "public", "data", SERVICES_COL);
+                const regsRef = collection(db, "artifacts", appId, "public", "data", REGS_COL);
+                const settingsDocRef = doc(db, "artifacts", appId, "public", "data", SETTINGS_COL, "general");
+                const adminsRef = collection(db, "artifacts", appId, "public", "data", ADMINS_COL);
+
+                onSnapshot(settingsDocRef, (snap) => {
+                    appName = snap.exists() && snap.data().appName ? snap.data().appName : DEFAULT_APP_NAME;
+                    renderAppName();
+                }, (err) => {
+                    console.error("Settings snapshot error:", err);
+                    showToast("تعذر قراءة إعدادات النظام من Firestore", "error");
+                });
+
+                onSnapshot(adminsRef, async (snap) => {
+                    if (snap.empty && !seededDefaultAdmin) {
+                        seededDefaultAdmin = true;
+                        try {
+                            await setDoc(doc(adminsRef, "main_admin"), {
+                                name: "الأدمن الرئيسي",
+                                pin: DEFAULT_ADMIN_PIN,
+                                createdAt: Date.now()
+                            });
+                        } catch (e) {
+                            console.error(e);
+                        }
+                        return;
+                    }
+                    admins = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    renderAdminsList();
+                }, (err) => {
+                    console.error("Admins snapshot error:", err);
+                    showToast("تعذر قراءة حسابات الأدمن من Firestore", "error");
+                });
+
+                onSnapshot(servicesRef, async (snap) => {
+                    document.getElementById("loading-banner").classList.add("hidden");
+                    if (snap.empty && !seededDefault) {
+                        seededDefault = true;
+                        try {
+                            await setDoc(doc(servicesRef, "kiahk_default"), {
+                                title: "سهرة كيهك",
+                                notes: "خدمة سهرة كيهك - الكشافة",
+                                maxBoys: 7,
+                                maxGirls: 7,
+                                excludeMode: "none",
+                                excludedServiceIds: [],
+                                isClosed: false,
+                                createdAt: Date.now(),
+                                lastUpdated: Date.now()
+                            });
+                        } catch (e) {
+                            console.error(e);
+                        }
+                        return;
+                    }
+                    services = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    renderAll();
+                }, (err) => {
+                    console.error("Services snapshot error:", err);
+                    document.getElementById("loading-banner").classList.add("hidden");
+                    showToast("تعذر قراءة الخدمات — راجع قواعد Firestore Rules", "error");
+                });
+
+                onSnapshot(regsRef, (snap) => {
+                    registrations = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+                    renderAll();
+                }, (err) => {
+                    console.error("Registrations snapshot error:", err);
+                    showToast("تعذر قراءة المسجلين من Firestore", "error");
+                });
+            } catch (err) {
+                console.error("Init error:", err);
+                document.getElementById("loading-banner").classList.add("hidden");
+                showToast("مشكلة في الاتصال بـ Firebase — تأكد من تفعيل Anonymous Auth", "error");
+            }
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
